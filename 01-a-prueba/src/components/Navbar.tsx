@@ -2,15 +2,20 @@ import React from "react";
 
 interface NavItem {
   label: string;
-  href: string;
+  href?: string;
 }
 
 interface NavbarProps {
   logo?: string;
   items: NavItem[];
+  onProfileClick: () => void;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ logo = "Mi Proyecto", items }) => {
+const Navbar: React.FC<NavbarProps> = ({
+  logo = "Mi Proyecto",
+  items,
+  onProfileClick,
+}) => {
   return (
     <nav
       style={{
@@ -31,30 +36,33 @@ const Navbar: React.FC<NavbarProps> = ({ logo = "Mi Proyecto", items }) => {
         {logo}
       </div>
 
-      <ul
+      <div
         style={{
           display: "flex",
-          gap: "1.5rem",
-          listStyle: "none",
-          margin: 0,
-          padding: 0,
+          gap: "1rem",
         }}
       >
         {items.map((item) => (
-          <li key={item.href}>
-            <a
-              href={item.href}
-              style={{
-                color: "white",
-                textDecoration: "none",
-                transition: "opacity 0.2s",
-              }}
-            >
-              {item.label}
-            </a>
-          </li>
+          <button
+            key={item.label}
+            onClick={() => {
+              if (item.label === "Perfil") {
+                onProfileClick();
+              }
+            }}
+            style={{
+              backgroundColor: "#374151",
+              color: "white",
+              border: "none",
+              padding: "0.5rem 1rem",
+              borderRadius: "6px",
+              cursor: "pointer",
+            }}
+          >
+            {item.label}
+          </button>
         ))}
-      </ul>
+      </div>
     </nav>
   );
 };
